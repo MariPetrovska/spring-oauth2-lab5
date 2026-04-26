@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.model.UserProfile;
 import com.example.demo.service.UserService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -17,11 +18,13 @@ public class UserController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public List<UserProfile> getAllUsers() {
         return userService.getAllUsers();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public UserProfile getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
     }
