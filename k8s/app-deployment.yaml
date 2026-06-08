@@ -20,8 +20,8 @@ spec:
             - containerPort: 8080
           env:
             - name: SPRING_DATASOURCE_URL
-              value: "jdbc:postgresql://postgres-service:5432/lab_db?options=-c%20TimeZone=UTC"
+              value: "jdbc:postgresql://myproject.cstgouyq4qdd.us-east-1.rds.amazonaws.com:5432/postgres"
             - name: SPRING_DATASOURCE_USERNAME
               value: "postgres"
             - name: SPRING_DATASOURCE_PASSWORD
-              value: "12345"
+              value: "postgres21$"
